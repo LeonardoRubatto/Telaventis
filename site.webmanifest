@@ -4,7 +4,7 @@
   "description": "Un seul interlocuteur, un site qui vous appartient.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#EDE9E2",
+  "background_color": "#FFFFFF",
   "theme_color": "#16202B",
   "lang": "fr",
   "icons": [

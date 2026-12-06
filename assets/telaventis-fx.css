@@ -127,11 +127,9 @@
    the point is texture inside the existing colour, not a second colour
    competing with it, which is what a literal port of the source demo's
    orange/pink gradients would have introduced here. */
-.pcard{--fx-wave-a:rgba(180,68,28,.06);--fx-wave-b:rgba(22,32,43,.045)}
-.pcard--outline{--fx-wave-a:rgba(180,68,28,.085);--fx-wave-b:rgba(22,32,43,.05)}
 .tier-row--cream{--fx-wave-a:rgba(180,68,28,.035);--fx-wave-b:rgba(22,32,43,.028)}
-.tier-row--ink{--fx-wave-a:rgba(224,116,47,.07);--fx-wave-b:rgba(237,233,226,.03)}
-.tier-row--coral{--fx-wave-a:rgba(237,233,226,.08);--fx-wave-b:rgba(138,54,22,.16)}
+.tier-row--ink{--fx-wave-a:rgba(224,116,47,.07);--fx-wave-b:rgba(255,255,255,.03)}
+.tier-row--coral{--fx-wave-a:rgba(255,255,255,.08);--fx-wave-b:rgba(138,54,22,.16)}
 
 /* .tier-row rows are full-bleed and already paint their own background; the
    wave sits between that background and the text. */
@@ -188,7 +186,7 @@
    stacking context of its own) and scrolling away with the section. Without the
    script this is only the soft fade of the same colours. */
 .era__melt{position:absolute;top:0;left:0;right:0;z-index:6;height:clamp(180px,30svh,340px);pointer-events:none;
-  background:linear-gradient(rgba(237,233,226,.95),rgba(237,233,226,.55) 28%,rgba(124,150,174,.22) 55%,transparent)}
+  background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.55) 28%,rgba(124,150,174,.22) 55%,transparent)}
 .era__melt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .era__melt.is-live{background:none}
 @media (prefers-reduced-motion: reduce){.era__melt{background:none}}
@@ -377,7 +375,7 @@ html.fx-scroll-held .era[data-era-live] .era__sticky{position:fixed;top:0;left:0
 .era__mix{
   margin:0;max-width:52ch;font-family:var(--serif);font-weight:330;
   font-size:clamp(38px,3.9vw,48px);line-height:1.5;
-  color:rgba(237,233,226,.94);text-wrap:balance;
+  color:rgba(255,255,255,.94);text-wrap:balance;
   /* a dark shadow behind light text, not a lighter text colour — legibility
      has to hold regardless of what's directly behind a given word at a
      given moment (a bright vein of the backdrop, mid-scene, is bright enough to
@@ -438,7 +436,7 @@ html.fx-scroll-held .era[data-era-live] .era__sticky{position:fixed;top:0;left:0
 
 .era__note{
   margin:0;max-width:56ch;font-family:var(--serif);
-  font-size:clamp(15.5px,1.35vw,19px);line-height:1.68;color:rgba(237,233,226,.76);
+  font-size:clamp(15.5px,1.35vw,19px);line-height:1.68;color:rgba(255,255,255,.76);
 }
 /* panel 3 only, the plain resolution heading — unrelated to the metamorphosis
    above, kept at the site's usual big display scale */

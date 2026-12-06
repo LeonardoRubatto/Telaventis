@@ -1223,16 +1223,3 @@
   }, { threshold: 0.6 });
   io.observe(list);
 }());
-
-(function () {
-  'use strict';
-  /* 9g. The price cards follow the pointer with a soft glow (CSS reads --mx / --my); written only while the pointer is on a card. */
-  var cards = document.querySelectorAll('.pcard');
-  if (!cards.length || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
-  [].forEach.call(cards, function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
-    }, { passive: true });
-  });
-}());

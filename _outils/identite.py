@@ -235,7 +235,7 @@ def main(path):
     b64 = base64.b64encode(buf.getvalue()).decode()
     open(A('favicon.svg'), 'w', encoding='utf-8').write(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
-        '<style>@media (prefers-color-scheme:dark){image{filter:drop-shadow(0 0 .6px #EDE9E2) drop-shadow(0 0 .6px #EDE9E2)}}</style>'
+        '<style>@media (prefers-color-scheme:dark){image{filter:drop-shadow(0 0 .6px #FFFFFF) drop-shadow(0 0 .6px #FFFFFF)}}</style>'
         f'<image href="data:image/png;base64,{b64}" width="32" height="32"/></svg>\n')
 
     # mask-icon.svg : silhouette du T tracée depuis l'image (barre + fût)

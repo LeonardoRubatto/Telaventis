@@ -74,8 +74,8 @@ def mix_oklab(a, b, t):
     return from_oklab([x + (y - x) * t for x, y in zip(A, B)])
 
 
-CREAM = hex2rgb('#EDE9E2')
-TOK = {'encre --ink': '#16202B', 'crème --cream': '#EDE9E2', 'corail --coral': '#B4441C', 'corail clair --coral-2': '#E0742F',
+CREAM = hex2rgb('#FFFFFF')
+TOK = {'encre --ink': '#16202B', 'crème --cream': '#FFFFFF', 'corail --coral': '#B4441C', 'corail clair --coral-2': '#E0742F',
        'bleu-vert (lueur de la section)': '#33627A', 'ciel (le bas du mot TELAVENTIS)': '#6A839B', 'corail sombre --coral-ink': '#8A3616'}
 print('1. Les couleurs du site dans OKLCH (L clarté, C chroma, h teinte en degrés)')
 for k, v in TOK.items():

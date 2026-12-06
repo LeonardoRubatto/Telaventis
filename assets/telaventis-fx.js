@@ -318,7 +318,6 @@
      ====================================================================== */
   (function () {
     var groups = [
-      { sel: '.grid-cards .pcard', points: 9, rest: 44, spread: 7, stagger: 0.09 },
       { sel: '.tier-row', points: 10, rest: 52, spread: 9, stagger: 0 }
     ];
 
@@ -558,7 +557,7 @@
       SPRITES = {
         flowers: [
           flowerSprite('#E0742F', '#F6E7CE'),
-          flowerSprite('#EDE9E2', '#E0742F'),
+          flowerSprite('#FFFFFF', '#E0742F'),
           flowerSprite('#E8A87C', '#B4441C'),
           flowerSprite('#F0C9A0', '#C9542A'),
           flowerSprite('#D9682B', '#F6E7CE')
@@ -2363,7 +2362,7 @@
   var phone = window.matchMedia('(max-width:759px)').matches;
   var probe = doc.createElement('canvas').getContext('2d', { willReadFrequently: true });
   var toRgb = function (c) { probe.clearRect(0, 0, 1, 1); probe.fillStyle = c; probe.fillRect(0, 0, 1, 1); var d = probe.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255]; };
-  var cream = function () { return (getComputedStyle(era).getPropertyValue('--cream') || '#EDE9E2').trim() || '#EDE9E2'; };
+  var cream = function () { return (getComputedStyle(era).getPropertyValue('--cream') || '#FFFFFF').trim() || '#FFFFFF'; };
 
   /* ---------------------------------------------------------------- 6b. ink */
   var SHADERS = (function () {
