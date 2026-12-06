@@ -1218,8 +1218,18 @@
     li.style.setProperty('--k', k); li.style.setProperty('--n', Math.max(1, t.length));
   });
   list.classList.add('is-armed');
+  /* It starts only once the list is wholly on screen, clear of the bottom edge (the last fifth of the screen does not count),
+     and once the block that carries it has finished appearing: before that the steps would be drawn while still invisible. */
+  var host = list.closest('[data-reveal]'), played = false;
+  var play = function () {
+    if (played) return; played = true; io.disconnect();
+    window.setTimeout(function () { list.classList.add('is-play'); }, 350);
+  };
   var io = new IntersectionObserver(function (es) {
-    if (es[0].isIntersecting) { io.disconnect(); list.classList.add('is-play'); }
-  }, { threshold: 0.6 });
+    if (!es[0].isIntersecting) return;
+    if (!host || host.classList.contains('in')) { play(); return; }
+    var mo = new MutationObserver(function () { if (host.classList.contains('in')) { mo.disconnect(); if (io && es[0].target.getBoundingClientRect().top < window.innerHeight * 0.8) play(); } });
+    mo.observe(host, { attributes: true, attributeFilter: ['class'] });
+  }, { threshold: 1, rootMargin: '0px 0px -20% 0px' });
   io.observe(list);
 }());
