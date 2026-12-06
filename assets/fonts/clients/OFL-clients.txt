@@ -21,6 +21,12 @@ client's own typeface):
   clients/archivo-black-name.woff2 — Archivo Black
   Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)
 
+  clients/archivo-condensed-name.woff2 — Archivo (instance largeur 62, graisse 900)
+  Copyright 2019 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+  clients/bodoni-moda-name.woff2 — Bodoni Moda Medium
+  Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL

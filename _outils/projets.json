@@ -218,6 +218,81 @@
           "https://salaire.wecalc.fr/"
         ],
         "telephone": "https://imc.wecalc.fr/"
+      },
+      "accueil": false
+    },
+    {
+      "cle": "andreas-renov",
+      "nom": "Andreas Rénov",
+      "nom_html": null,
+      "site": "https://andrearenov.pages.dev",
+      "site_libelle": "andreasrenov.fr",
+      "couleurs": {
+        "fond": "#1B2738",
+        "texte": "#F4F6F9",
+        "accent": "#E8A64A",
+        "doux": "#A9B2BF"
+      },
+      "nuancier": [
+        "#1B2738",
+        "#2E4F7D",
+        "#E8A64A",
+        "#FBEFDC",
+        "#F4F6F9"
+      ],
+      "typos": "Bodoni Moda · Hanken Grotesk",
+      "logo_barre": null,
+      "logo_titre": null,
+      "textes": {
+        "fr": {
+          "categorie": "Outil en ligne",
+          "probleme": "des aides à la rénovation difficiles à chiffrer, et des formulaires qui réclament un numéro de téléphone avant de donner la moindre réponse.",
+          "reponse": "un simulateur en six questions, sans coordonnées demandées : le barème Anah de l'année calcule l'estimation, détaillée ligne par ligne, avant tout contact.",
+          "resume": "Simulateur d'aides pour pompe à chaleur.",
+          "legendes": [
+            "Le simulateur",
+            "Après l'estimation",
+            "L'accueil, sur téléphone"
+          ]
+        },
+        "en": {
+          "categorie": "Online tool",
+          "probleme": "renovation grants that are hard to put a figure on, and forms that ask for a phone number before giving any answer.",
+          "reponse": "a six-question simulator that asks for no contact details: the year's Anah scale computes the estimate, itemised line by line, before any contact.",
+          "resume": "Heat-pump grant simulator.",
+          "legendes": [
+            "The simulator",
+            "After the estimate",
+            "The home page, on a phone"
+          ]
+        },
+        "it": {
+          "categorie": "Strumento online",
+          "probleme": "incentivi per la ristrutturazione difficili da quantificare, e moduli che chiedono un numero di telefono prima di dare qualsiasi risposta.",
+          "reponse": "un simulatore in sei domande che non chiede recapiti: il baremo Anah dell'anno calcola la stima, dettagliata riga per riga, prima di ogni contatto.",
+          "resume": "Simulatore di incentivi per pompa di calore.",
+          "legendes": [
+            "Il simulatore",
+            "Dopo la stima",
+            "La home page, su smartphone"
+          ]
+        }
+      },
+      "police_nom": {
+        "famille": "Bodoni Moda TV",
+        "fichier": "bodoni-moda-name.woff2",
+        "graisse": "500",
+        "style": "normal",
+        "repli": "var(--serif)",
+        "reglages": "--nw:500;--nls:-.02em;--nsize:clamp(48px,6.2vw,104px)"
+      },
+      "css_en_plus": null,
+      "captures": {
+        "ordinateur": [
+          "https://andrearenov.pages.dev/#simulateur",
+          "https://andrearenov.pages.dev/#deroule"
+        ],
+        "telephone": "https://andrearenov.pages.dev/"
       }
     },
     {
@@ -443,6 +518,80 @@
         "telephone": "https://agoradau.pages.dev/"
       },
       "accueil": false
+    },
+    {
+      "cle": "urbn",
+      "nom": "L’Urbaine Paris",
+      "nom_html": null,
+      "site": "https://urbndauphine.pages.dev",
+      "site_libelle": "urbndauphine.pages.dev",
+      "couleurs": {
+        "fond": "#080A11",
+        "texte": "#F4F5F8",
+        "accent": "#3260FE",
+        "doux": "#B4B7BF"
+      },
+      "nuancier": [
+        "#080A11",
+        "#F4F5F8",
+        "#3260FE",
+        "#F9E50C",
+        "#F13A32"
+      ],
+      "typos": "Archivo",
+      "logo_barre": null,
+      "logo_titre": null,
+      "textes": {
+        "fr": {
+          "categorie": "Collectif artistique",
+          "probleme": "une association dont tout le travail vit sur Instagram : vidéos, affiches et soirées éparpillées dans un fil qui défile.",
+          "reponse": "une salle noire et un projecteur : le nom projeté sur les vidéos de l'association, chaque projet éclairé par la couleur de ses propres images. Démonstration, non adoptée par l'association, faite uniquement avec ce qu'elle avait déjà publié.",
+          "resume": "Démonstration artistique, faite à partir d'Instagram.",
+          "legendes": [
+            "Les projets",
+            "Une fiche, DAU’Clash",
+            "L'accueil, sur téléphone"
+          ]
+        },
+        "en": {
+          "categorie": "Arts collective",
+          "probleme": "an association whose whole output lives on Instagram: videos, posters and nights out scattered across a scrolling feed.",
+          "reponse": "a dark room and a projector: the name projected over the association's own videos, each project lit by the colour of its own footage. A demonstration, not adopted by the association, made only from what it had already published.",
+          "resume": "Artistic demo, built from Instagram alone.",
+          "legendes": [
+            "The projects",
+            "A project page, DAU’Clash",
+            "The home page, on a phone"
+          ]
+        },
+        "it": {
+          "categorie": "Collettivo artistico",
+          "probleme": "un'associazione il cui lavoro vive tutto su Instagram: video, locandine e serate sparsi in un feed che scorre.",
+          "reponse": "una sala buia e un proiettore: il nome proiettato sui video dell'associazione, ogni progetto illuminato dal colore delle proprie immagini. Una dimostrazione, non adottata dall'associazione, fatta soltanto con quanto aveva già pubblicato.",
+          "resume": "Dimostrazione artistica, nata solo da Instagram.",
+          "legendes": [
+            "I progetti",
+            "Una scheda, DAU’Clash",
+            "La home page, su smartphone"
+          ]
+        }
+      },
+      "police_nom": {
+        "famille": "Archivo Condensed TV",
+        "fichier": "archivo-condensed-name.woff2",
+        "graisse": "900",
+        "style": "normal",
+        "repli": "var(--sans)",
+        "reglages": "--nw:900;--ntt:uppercase;--nls:-.01em;--nsize:clamp(40px,5.4vw,92px)"
+      },
+      "css_en_plus": null,
+      "captures": {
+        "ordinateur": [
+          "https://urbndauphine.pages.dev/projets",
+          "https://urbndauphine.pages.dev/dau-clash"
+        ],
+        "telephone": "https://urbndauphine.pages.dev/"
+      }
     }
   ]
 }
