@@ -88,7 +88,12 @@ async function shotAt(page, url, file, offset) {
   console.log('  ✓', path.relative(ROOT, file));
 }
 
-async function record(browser, desk) {
+// Une prise = un chargement de page + un scénario ; les prises sont mises bout à bout dans UNE vidéo.
+// Chaque prise commence et finit en haut de la page : la boucle n'a besoin d'aucune transition.
+//   "clic"     (champ "video_clic" du JSON : le texte du bouton) : le bouton est cliqué, la page
+//              atterrit sur ce qu'il ouvre, puis remonte
+//   "defile"   la descente puis la remontée de la page d'accueil
+async function prise(browser, desk, mode) {
   const W = desk ? 1280 : 390, H = desk ? 800 : 844;
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: desk ? 1.5 : 2, isMobile: !desk, hasTouch: !desk });
   const page = await ctx.newPage();
@@ -100,34 +105,76 @@ async function record(browser, desk) {
   await warm(page, H);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(1200);
+  // "video_depart" : { selecteur, classe, periode, avance } — le hero change tout seul d'image (toutes les
+  // <periode> ms, la classe <classe> passe d'un élément <selecteur> à l'autre) : on attend un changement, puis
+  // on ne commence à filmer que <avance> ms avant le suivant. "video_pause" : attente avant de descendre.
+  const VD = P.video_depart;
+  if (VD && mode === 'defile') {
+    await page.evaluate(v => new Promise(r => {
+      const els = [...document.querySelectorAll(v.selecteur)];
+      const mo = new MutationObserver(() => { mo.disconnect(); r(); });
+      els.forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] }));
+    }), VD);
+    await page.waitForTimeout(VD.periode - VD.avance);
+  }
   const cdp = await ctx.newCDPSession(page);
   const frames = [];
   cdp.on('Page.screencastFrame', async f => { frames.push({ data: f.data, ts: f.metadata.timestamp }); try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch (e) {} });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: desk ? 1920 : 780, maxHeight: desk ? 1200 : 1688 });
-  await page.evaluate(vh => new Promise(done => {
-    const max = Math.min(document.documentElement.scrollHeight - innerHeight, vh * 3.4);
-    const S = [[0, 0, 0.9], [0, max, 5.6], [max, max, 0.9], [max, 0, 2.8], [0, 0, 0.8]];
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const total = S.reduce((a, s) => a + s[2], 0), t0 = performance.now();
-    const tick = now => {
-      let t = (now - t0) / 1000, acc = 0;
-      if (t >= total) { scrollTo({ top: 0, behavior: 'instant' }); return done(); }
-      for (const [a, b, d] of S) { if (t < acc + d) { scrollTo({ top: Math.round(a + (b - a) * ease((t - acc) / d)), behavior: 'instant' }); break; } acc += d; }
+  if (mode === 'clic') {
+    await page.waitForTimeout(1300);
+    await page.getByText(P.video_clic, { exact: true }).first().click();
+    await page.waitForTimeout(2600);            // la page glisse, le questionnaire s'installe
+    for (let q = 0; q < (P.video_reponses || 0); q++) {   // quelques réponses : la première proposition visible
+      const ok = await page.evaluate(() => {
+        const b = [...document.querySelectorAll('#simulateur button, #simulateur label')].find(e => e.offsetParent && /\S/.test(e.textContent) && !/précédente|retour|barème/i.test(e.textContent));
+        if (b) b.click(); return !!b;
+      });
+      if (!ok) break;
+      await page.waitForTimeout(1500);
+    }
+    await page.evaluate(() => new Promise(done => {
+      const y0 = scrollY, t0 = performance.now(), D = 2200;
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const tick = now => { const t = Math.min(1, (now - t0) / D); scrollTo({ top: Math.round(y0 * (1 - ease(t))), behavior: 'instant' }); t < 1 ? requestAnimationFrame(tick) : done(); };
       requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }), H);
-  await page.waitForTimeout(150);
+    }));
+    await page.waitForTimeout(900);
+  } else {
+    await page.evaluate(([vh, pause]) => new Promise(done => {
+      const max = Math.min(document.documentElement.scrollHeight - innerHeight, vh * 3.4);
+      const S = [[0, 0, pause], [0, max, 5.6], [max, max, 0.9], [max, 0, 2.8], [0, 0, 0.8]];
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const total = S.reduce((a, s) => a + s[2], 0), t0 = performance.now();
+      const tick = now => {
+        let t = (now - t0) / 1000, acc = 0;
+        if (t >= total) { scrollTo({ top: 0, behavior: 'instant' }); return done(); }
+        for (const [a, b, d] of S) { if (t < acc + d) { scrollTo({ top: Math.round(a + (b - a) * ease((t - acc) / d)), behavior: 'instant' }); break; } acc += d; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), [H, (P.video_pause || 900) / 1000]);
+    await page.waitForTimeout(150);
+  }
   await cdp.send('Page.stopScreencast');
+  await ctx.close();
+  return frames;
+}
+
+async function record(browser, desk) {
+  const modes = P.video_clic ? ['clic', 'defile'] : ['defile'];
   const tmp = path.join(RAW, desk ? 'frames-desk' : 'frames-phone');
   fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
-  let list = 'ffconcat version 1.0\n';
-  frames.forEach((f, i) => {
-    const fn = `f${String(i).padStart(5, '0')}.jpg`;
-    fs.writeFileSync(path.join(tmp, fn), Buffer.from(f.data, 'base64'));
-    list += `file ${fn}\nduration ${(i + 1 < frames.length ? Math.max(0.001, frames[i + 1].ts - f.ts) : 1 / 30).toFixed(4)}\n`;
-  });
-  list += `file f${String(frames.length - 1).padStart(5, '0')}.jpg\n`;
+  let list = 'ffconcat version 1.0\n', n = 0, last = '';
+  for (const mode of modes) {
+    const frames = await prise(browser, desk, mode);
+    frames.forEach((f, i) => {
+      const fn = `f${String(n++).padStart(5, '0')}.jpg`; last = fn;
+      fs.writeFileSync(path.join(tmp, fn), Buffer.from(f.data, 'base64'));
+      list += `file ${fn}\nduration ${(i + 1 < frames.length ? Math.max(0.001, frames[i + 1].ts - f.ts) : 1 / 30).toFixed(4)}\n`;
+    });
+  }
+  list += `file ${last}\n`;
   fs.writeFileSync(path.join(tmp, 'list.txt'), list);
   const size = desk ? '1280:800' : '360:780';
   const base = path.join(ROOT, 'assets', 'video', `${cle}-${desk ? 'desk' : 'phone'}`);
@@ -137,8 +184,7 @@ async function record(browser, desk) {
   execFileSync(FF, [...common, '-c:v', 'libx264', '-preset', 'slow', '-crf', desk ? '28' : '30', '-profile:v', 'high', '-movflags', '+faststart', base + '.mp4']);
   execFileSync(FF, ['-y', '-loglevel', 'error', '-i', path.join(tmp, 'f00000.jpg'), '-vf', `scale=${size}:flags=lanczos`, '-quality', '80', base + '-poster.webp']);
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(`  ✓ vidéo ${desk ? 'ordinateur' : 'téléphone'} : ${frames.length} images`);
-  await ctx.close();
+  console.log(`  ✓ vidéo ${desk ? 'ordinateur' : 'téléphone'} : ${n} images, ${modes.length} prise(s)`);
 }
 
 (async () => {

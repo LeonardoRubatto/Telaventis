@@ -2,79 +2,6 @@
   "_lisez_moi": "Source unique des projets affichés (vitrine de l'accueil, page Travaux, pied de page). Après toute modification : python _outils/projets.py generer — voir PROJETS.md.",
   "projets": [
     {
-      "cle": "qualamantis",
-      "nom": "Qualamantis",
-      "nom_html": null,
-      "site": "https://qualamantis.com",
-      "site_libelle": "qualamantis.com",
-      "couleurs": {
-        "fond": "#FAF6EF",
-        "texte": "#221E18",
-        "accent": "#BC4827",
-        "doux": "#564F44"
-      },
-      "nuancier": [
-        "#FAF6EF",
-        "#221E18",
-        "#BC4827",
-        "#4E6B3C"
-      ],
-      "typos": "Newsreader · Hanken Grotesk",
-      "logo_barre": null,
-      "logo_titre": null,
-      "textes": {
-        "fr": {
-          "categorie": "Entreprise de conseil",
-          "probleme": "une expertise technique difficile à comprendre pour un public non spécialiste, à décliner en trois langues.",
-          "reponse": "une hiérarchie éditoriale qui pose l'enjeu avant le jargon, sans dupliquer la mise en page par langue.",
-          "resume": "Conseil, expertise, trois langues.",
-          "legendes": [
-            "Le programme",
-            "Les services",
-            "À propos, sur téléphone"
-          ]
-        },
-        "en": {
-          "categorie": "Consulting firm",
-          "probleme": "technical expertise that's hard for a non-specialist audience to follow, across three languages.",
-          "reponse": "an editorial hierarchy that states the stakes before the jargon, without duplicating the layout per language.",
-          "resume": "Consulting, expertise, three languages.",
-          "legendes": [
-            "The programme",
-            "Services",
-            "About, on a phone"
-          ]
-        },
-        "it": {
-          "categorie": "Azienda di consulenza",
-          "probleme": "una competenza tecnica difficile da capire per un pubblico non specialista, da declinare in tre lingue.",
-          "reponse": "una gerarchia editoriale che pone la posta in gioco prima del gergo, senza duplicare l'impaginazione per lingua.",
-          "resume": "Consulenza, competenza, tre lingue.",
-          "legendes": [
-            "Il programma",
-            "I servizi",
-            "Chi siamo, su smartphone"
-          ]
-        }
-      },
-      "police_nom": {
-        "famille": "Newsreader TV",
-        "fichier": "newsreader-name.woff2",
-        "graisse": "300",
-        "style": "normal",
-        "repli": "var(--serif)",
-        "reglages": "--nw:300;--nls:-.03em"
-      },
-      "css_en_plus": null,
-      "captures": {
-        "ordinateur": [
-          "https://qualamantis.com/program",
-          "https://qualamantis.com/services"
-        ],
-        "telephone": "https://qualamantis.com/about"
-      }
-    },
-    {
       "cle": "bde",
       "version_medias": "05eedf8-r2",
       "nom": "BDE Dauphine",
@@ -293,82 +220,10 @@
           "https://andrearenov.pages.dev/#deroule"
         ],
         "telephone": "https://andrearenov.pages.dev/"
-      }
-    },
-    {
-      "cle": "jeanne-randu",
-      "nom": "Jeanne Randu",
-      "nom_html": null,
-      "site": "https://jeanne-randu.fr",
-      "site_libelle": "jeanne-randu.fr",
-      "couleurs": {
-        "fond": "#3E493B",
-        "texte": "#F5F1E9",
-        "accent": "#C9BDA9",
-        "doux": "#C7C9BC"
       },
-      "nuancier": [
-        "#ECE7DD",
-        "#171813",
-        "#3E493B",
-        "#4B2925",
-        "#C9BDA9"
-      ],
-      "typos": "Instrument Serif · Instrument Sans",
-      "logo_barre": null,
-      "logo_titre": null,
-      "textes": {
-        "fr": {
-          "categorie": "Portfolio",
-          "probleme": "un travail visuel qu'une grille de vignettes toutes identiques aurait aplati.",
-          "reponse": "chaque projet a sa propre composition dessinée à la main, et Jeanne change ses textes et ses photos elle-même, sans ouvrir le HTML.",
-          "resume": "Portfolio, galerie, mise à jour autonome.",
-          "legendes": [
-            "Projet — La Cave",
-            "À propos",
-            "Projet — La Véranda, sur téléphone"
-          ]
-        },
-        "en": {
-          "categorie": "Portfolio",
-          "probleme": "visual work that a grid of identical thumbnails would have flattened.",
-          "reponse": "every project gets its own hand-drawn composition, and Jeanne changes her own text and photos without opening the HTML.",
-          "resume": "Portfolio, gallery, self-serve updates.",
-          "legendes": [
-            "Project — La Cave",
-            "About",
-            "Project — La Véranda, on a phone"
-          ]
-        },
-        "it": {
-          "categorie": "Portfolio",
-          "probleme": "un lavoro visivo che una griglia di miniature tutte uguali avrebbe appiattito.",
-          "reponse": "ogni progetto ha la sua composizione disegnata a mano, e Jeanne cambia da sola testi e foto, senza aprire l'HTML.",
-          "resume": "Portfolio, galleria, aggiornamenti autonomi.",
-          "legendes": [
-            "Progetto — La Cave",
-            "Chi sono",
-            "Progetto — La Véranda, su smartphone"
-          ]
-        }
-      },
-      "police_nom": {
-        "famille": "Instrument Serif TV",
-        "fichier": "instrument-serif-name.woff2",
-        "graisse": "400",
-        "style": "normal",
-        "repli": "var(--serif)",
-        "reglages": "--nw:400;--nls:-.02em;--nsize:clamp(52px,6.6vw,112px)"
-      },
-      "css_en_plus": null,
-      "captures": {
-        "ordinateur": [
-          "https://jeanne-randu.fr/#cabane",
-          "https://jeanne-randu.fr/#a-propos"
-        ],
-        "telephone": "https://jeanne-randu.fr/#veranda",
-        "telephone_decalage": 3750
-      }
+      "video_clic": "Estimer mes aides",
+      "version_medias": "20261206",
+      "video_reponses": 3
     },
     {
       "cle": "cave-antoine",
@@ -591,6 +446,163 @@
           "https://urbndauphine.pages.dev/dau-clash"
         ],
         "telephone": "https://urbndauphine.pages.dev/"
+      },
+      "video_depart": {
+        "selecteur": "[data-scene]",
+        "classe": "is-current",
+        "periode": 7000,
+        "avance": 700
+      },
+      "video_pause": 2400,
+      "version_medias": "20261206"
+    },
+    {
+      "cle": "jeanne-randu",
+      "nom": "Jeanne Randu",
+      "nom_html": null,
+      "site": "https://jeanne-randu.fr",
+      "site_libelle": "jeanne-randu.fr",
+      "couleurs": {
+        "fond": "#3E493B",
+        "texte": "#F5F1E9",
+        "accent": "#C9BDA9",
+        "doux": "#C7C9BC"
+      },
+      "nuancier": [
+        "#ECE7DD",
+        "#171813",
+        "#3E493B",
+        "#4B2925",
+        "#C9BDA9"
+      ],
+      "typos": "Instrument Serif · Instrument Sans",
+      "logo_barre": null,
+      "logo_titre": null,
+      "textes": {
+        "fr": {
+          "categorie": "Portfolio",
+          "probleme": "un travail visuel qu'une grille de vignettes toutes identiques aurait aplati.",
+          "reponse": "chaque projet a sa propre composition dessinée à la main, et Jeanne change ses textes et ses photos elle-même, sans ouvrir le HTML.",
+          "resume": "Portfolio, galerie, mise à jour autonome.",
+          "legendes": [
+            "Projet — La Cave",
+            "À propos",
+            "Projet — La Véranda, sur téléphone"
+          ]
+        },
+        "en": {
+          "categorie": "Portfolio",
+          "probleme": "visual work that a grid of identical thumbnails would have flattened.",
+          "reponse": "every project gets its own hand-drawn composition, and Jeanne changes her own text and photos without opening the HTML.",
+          "resume": "Portfolio, gallery, self-serve updates.",
+          "legendes": [
+            "Project — La Cave",
+            "About",
+            "Project — La Véranda, on a phone"
+          ]
+        },
+        "it": {
+          "categorie": "Portfolio",
+          "probleme": "un lavoro visivo che una griglia di miniature tutte uguali avrebbe appiattito.",
+          "reponse": "ogni progetto ha la sua composizione disegnata a mano, e Jeanne cambia da sola testi e foto, senza aprire l'HTML.",
+          "resume": "Portfolio, galleria, aggiornamenti autonomi.",
+          "legendes": [
+            "Progetto — La Cave",
+            "Chi sono",
+            "Progetto — La Véranda, su smartphone"
+          ]
+        }
+      },
+      "police_nom": {
+        "famille": "Instrument Serif TV",
+        "fichier": "instrument-serif-name.woff2",
+        "graisse": "400",
+        "style": "normal",
+        "repli": "var(--serif)",
+        "reglages": "--nw:400;--nls:-.02em;--nsize:clamp(52px,6.6vw,112px)"
+      },
+      "css_en_plus": null,
+      "captures": {
+        "ordinateur": [
+          "https://jeanne-randu.fr/#cabane",
+          "https://jeanne-randu.fr/#a-propos"
+        ],
+        "telephone": "https://jeanne-randu.fr/#veranda",
+        "telephone_decalage": 3750
+      },
+      "version_medias": "20261206"
+    },
+    {
+      "cle": "qualamantis",
+      "nom": "Qualamantis",
+      "nom_html": null,
+      "site": "https://qualamantis.com",
+      "site_libelle": "qualamantis.com",
+      "couleurs": {
+        "fond": "#FAF6EF",
+        "texte": "#221E18",
+        "accent": "#BC4827",
+        "doux": "#564F44"
+      },
+      "nuancier": [
+        "#FAF6EF",
+        "#221E18",
+        "#BC4827",
+        "#4E6B3C"
+      ],
+      "typos": "Newsreader · Hanken Grotesk",
+      "logo_barre": null,
+      "logo_titre": null,
+      "textes": {
+        "fr": {
+          "categorie": "Entreprise de conseil",
+          "probleme": "une expertise technique difficile à comprendre pour un public non spécialiste, à décliner en trois langues.",
+          "reponse": "une hiérarchie éditoriale qui pose l'enjeu avant le jargon, sans dupliquer la mise en page par langue.",
+          "resume": "Conseil, expertise, trois langues.",
+          "legendes": [
+            "Le programme",
+            "Les services",
+            "À propos, sur téléphone"
+          ]
+        },
+        "en": {
+          "categorie": "Consulting firm",
+          "probleme": "technical expertise that's hard for a non-specialist audience to follow, across three languages.",
+          "reponse": "an editorial hierarchy that states the stakes before the jargon, without duplicating the layout per language.",
+          "resume": "Consulting, expertise, three languages.",
+          "legendes": [
+            "The programme",
+            "Services",
+            "About, on a phone"
+          ]
+        },
+        "it": {
+          "categorie": "Azienda di consulenza",
+          "probleme": "una competenza tecnica difficile da capire per un pubblico non specialista, da declinare in tre lingue.",
+          "reponse": "una gerarchia editoriale che pone la posta in gioco prima del gergo, senza duplicare l'impaginazione per lingua.",
+          "resume": "Consulenza, competenza, tre lingue.",
+          "legendes": [
+            "Il programma",
+            "I servizi",
+            "Chi siamo, su smartphone"
+          ]
+        }
+      },
+      "police_nom": {
+        "famille": "Newsreader TV",
+        "fichier": "newsreader-name.woff2",
+        "graisse": "300",
+        "style": "normal",
+        "repli": "var(--serif)",
+        "reglages": "--nw:300;--nls:-.03em"
+      },
+      "css_en_plus": null,
+      "captures": {
+        "ordinateur": [
+          "https://qualamantis.com/program",
+          "https://qualamantis.com/services"
+        ],
+        "telephone": "https://qualamantis.com/about"
       }
     }
   ]
