@@ -2253,14 +2253,20 @@
     box.setAttribute('aria-hidden', 'true');
     var cv = doc.createElement('canvas');
     box.appendChild(cv);
-    box.className += ' is-live';
     era.insertBefore(box, era.firstChild);
     var cx = cv.getContext('2d');
     if (!cx) { box.parentNode.removeChild(box); return; }
 
     var W = 0, H = 0, dpr = 1, ready = false;
-    var phase = 0, lastY = window.scrollY, depth = 0, last = 0;
-    var CREAM = '237,233,226', SKY = '124,150,174', TEAL = '27,68,88';
+    var phase = 0, lastY = window.scrollY, depth = -1, push = 0;
+    var SKY = '124,150,174', TEAL = '27,68,88';
+    /* the cream is the hero's own background, read from the page: a hard-coded
+       tint that drifts from it shows as a band under the wordmark */
+    var CREAM = (function () {
+      var hero = doc.querySelector('.hero') || doc.body;
+      var m = (getComputedStyle(hero).backgroundColor || '').match(/\d+(\.\d+)?/g);
+      return m && m.length >= 3 && (m.length < 4 || +m[3] > 0) ? m[0] + ',' + m[1] + ',' + m[2] : '255,255,255';
+    }());
 
     var size = function () {
       var r = box.getBoundingClientRect();
@@ -2313,13 +2319,21 @@
       if (r.bottom < -20 || r.top > vh + 20) { lastY = window.scrollY; return false; }
       if (!ready || Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size();
       var y = window.scrollY, dy = y - lastY; lastY = y;
-      /* by itself, slowly; pushed by the scroll, a lot */
-      phase += dt * 0.00028 + clamp(dy, -90, 90) * 0.0024;
+      /* by itself, slowly; pushed by the scroll. The push is smoothed over
+         several frames (a wheel notch or a fling arrives as one jump, which
+         read as a jerk of the whole edge) and capped */
+      var k = 1 - Math.pow(0.88, dt / 16.7);
+      push += (clamp(dy, -60, 60) * 0.0012 - push) * k;
+      phase += dt * 0.00028 + push;
       /* how far the section has risen: 0 as its top meets the fold of the
-         screen, 1 when its top is a tenth of the way up: a long, gentle rise */
+         screen, 1 when its top is a tenth of the way up: a long, gentle rise.
+         The depth follows that target with a little lag, never in steps */
       var p = clamp((vh - r.top) / (vh * 0.9), 0, 1);
-      depth = 0.14 + 0.86 * easeInOutQuad(p);
+      var target = 0.14 + 0.86 * easeInOutQuad(p);
+      depth = depth < 0 ? target : depth + (target - depth) * (1 - Math.pow(0.8, dt / 16.7));
       draw();
+      /* the CSS fade stays until the canvas has really drawn once */
+      if (box.className.indexOf('is-live') < 0) box.className += ' is-live';
       return true;                                           /* on screen: keep drawing */
     };
 
