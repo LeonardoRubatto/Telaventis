@@ -11,8 +11,8 @@ LE SITE
   assets/share/telaventis-16x9.jpg     1200 × 675
   assets/share/telaventis-logo.png     le logo complet, fond transparent (JSON-LD "logo")
   assets/og.png                        ancienne adresse de partage, encore citée ailleurs
-  assets/favicon.svg                   le T sur pastille nuit, vectoriel
-  assets/favicon-16/32/48.png, favicon.ico   le T sur pastille nuit (lisible partout)
+  assets/favicon.svg                   le T noir et or, vectoriel, sans fond
+  assets/favicon-16/32/48.png, favicon.ico   le T noir et or, sans fond
   assets/apple-touch-icon.png          180 × 180, fond plein (iOS noircit la transparence)
   assets/icons/icon-192, -512, -512-maskable
   assets/mask-icon.svg                 silhouette une couleur (onglet épinglé Safari)
@@ -55,6 +55,7 @@ K = lambda *p: os.path.join(ROOT, '_outils', 'kit-marque', *p)
 # graisse du mot sur le site : un cran plus soutenu que le logo, pour que la
 # coupe diagonale et le ciel restent visibles dans les lettres
 GRAISSE_SITE = 17
+NOIR = '#111111'   # le T du favicon
 
 COLORIS = {   # nom : (encre, or)
     'sur-clair': (M.NUIT, M.OR_SOMBRE),
@@ -118,20 +119,22 @@ def site():
     w, h, _ = logo
     sauver(M.rendre(logo, (900, round(900 * h / w))), A('share', 'telaventis-logo.png'), optimize=True)
 
-    # favicon SVG : le T sur la pastille nuit, comme les PNG, traits engraissés pour 16 px
+    # favicon : T noir et feuille or, SANS fond ni pastille (demande de Leonardo).
+    # Seul le SVG éclaircit le T sur un onglet sombre, où le noir disparaîtrait.
     w, h, couches = M.compo_T(14)
-    k = .76 * 1000 / max(w, h)
-    dx, dy = (1000 - w * k) / 2, (1000 - h * k) / 2
+    cote = max(w, h) * 1.04
+    dx, dy = (cote - w) / 2, (cote - h) / 2
     ecrire(A('favicon.svg'),
-           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'
-           f'<rect width="1000" height="1000" rx="200" fill="{M.NUIT}"/>'
-           + ''.join(f'<path fill="{M.IVOIRE if role == "encre" else M.OR}" d="{M.chemin(M.placer(cs, k, dx, dy))}"/>'
+           f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cote:.1f} {cote:.1f}">'
+           f'<style>.e{{fill:{NOIR}}}.o{{fill:{M.OR_SOMBRE}}}'
+           f'@media (prefers-color-scheme:dark){{.e{{fill:{M.IVOIRE}}}.o{{fill:{M.OR}}}}}</style>'
+           + ''.join(f'<path class="{"e" if role == "encre" else "o"}" d="{M.chemin(M.placer(cs, 1, dx, dy))}"/>'
                      for role, cs in couches)
            + '</svg>\n')
 
     # petites tailles : traits engraissés pour que la barre du T ne disparaisse pas
-    fav = {16: pastille(16, M.compo_T(26), .78, .12), 32: pastille(32, M.compo_T(14), .76, .20),
-           48: pastille(48, M.compo_T(7), .74)}
+    fav = {s: centre(s, s, M.compo_T(g), .98, .98, encre=NOIR, or_=M.OR_SOMBRE, sur=8)
+           for s, g in ((16, 26), (32, 14), (48, 7))}
     for s, im in fav.items():
         sauver(im, A(f'favicon-{s}x{s}.png'), optimize=True)
     fav[48].save(A('favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)], append_images=[fav[16], fav[32]])

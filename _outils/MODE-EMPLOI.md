@@ -108,8 +108,9 @@ tracés puis relancer l'outil. Il produit :
 - les **images de partage** (1200 × 630, 1:1, 4:3, 16:9), le logo sur bleu nuit,
   **jamais sur crème** ;
 - le **logo détouré** pour le balisage Google ;
-- les **icônes : le T seul** (favicon SVG, PNG, ICO et Android sur
-  pastille nuit ; iPhone et « maskable » en fond plein) ;
+- les **icônes : le T seul** (favicon SVG, PNG et ICO **noir et or, sans
+  fond ni pastille** ; Android sur pastille nuit, iPhone et « maskable » en fond
+  plein) ;
 - la silhouette de l'onglet épinglé Safari, la police du mot TELAVENTIS, et le
   **kit de marque** (`_outils/kit-marque/`, non servi).
 
