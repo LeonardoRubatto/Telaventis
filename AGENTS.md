@@ -11,8 +11,8 @@ généré, ce qui est écrit à la main, et la méthode pas à pas.
    `python _outils/projets.py generer`.
 2. **Ajouter un projet** : suivre MODE-EMPLOI §2 dans l'ordre, et terminer par
    `python _outils/projets.py verifier` (il doit répondre ✓).
-3. **Changer le logo** : `python _outils/identite.py <image>` — jamais de
-   favicon ou d'image de partage retouchée à la main.
+3. **Changer le logo** : modifier les tracés de `_outils/marque.py` puis
+   `python _outils/identite.py` — jamais de favicon ou d'image de partage retouchée à la main.
 4. **Trois langues** : toute modification de texte se fait en FR (racine),
    EN (`en/`) et IT (`it/`).
 5. **Demander à Leonardo avant d'afficher le logo d'un client**, logo par logo.

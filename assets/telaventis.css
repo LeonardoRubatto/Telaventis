@@ -10,6 +10,8 @@
    Fonts' own CDN (fonts.gstatic.com) — latin + latin-ext subsets only, which
    cover French, English and Italian. No request leaves the visitor's browser
    for typography. Licence: SIL Open Font License 1.1, see assets/fonts/. */
+/* le mot TELAVENTIS : les lettres du logo (T E L A V N I S), tirées de _outils/marque.py */
+@font-face{font-family:'Telaventis Mot';src:url('fonts/telaventis-mot.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block}
 @font-face{
   font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;
   src:url('fonts/archivo-latin-ext.woff2') format('woff2');
@@ -145,7 +147,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
 .nav--hidden{transform:translateY(-101%)}
 @media (prefers-reduced-motion: reduce){.nav{transition:none}}
 .nav__in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,5vw,80px);min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.nav__brand{font-weight:800;font-size:16px;letter-spacing:.15em;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-block}
+.nav__brand{font-family:'Telaventis Mot',var(--sans);font-synthesis:none;font-weight:600;font-size:16px;letter-spacing:.2em;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-block}
 /* ---- header wordmark: diagonal art-clip --------------------------------
    The site's identity at its smallest size; the hero band (.hero__band) is
    the same construction at poster scale — one diagonal cut, same clip-path
@@ -410,8 +412,8 @@ br.wt-br.wt-br--always{display:inline}   /* hard break in the hero title: phones
    shift against each other. telaventis.js drives --cut-l / --cut-r (the
    angle) and --slip (the offset); both have static defaults here, so the
    band is complete with no script at all.
-   Sizing: TELAVENTIS in Archivo 800 at -.05em tracking measures 6.12em,
-   so 16.2cqw fits it to the band's own width exactly — cqw rather than vw
+   Sizing: TELAVENTIS in the logo's own letters at .09em tracking measures
+   7.7em, so 12.85cqw fits it to the band's own width exactly — cqw rather than vw
    because vw includes the scrollbar and would push the S off the edge.
    The word must always be seen whole on the first screen, whatever the
    screen, so its size is also capped by the viewport HEIGHT (a wide, short
@@ -425,14 +427,16 @@ br.wt-br.wt-br--always{display:inline}   /* hard break in the hero title: phones
 }
 .hero__band-word{
   display:block;white-space:nowrap;
-  font-size:min(16.2cqw,30svh);font-weight:800;letter-spacing:-.05em;line-height:.78;
-  width:max-content;max-width:100%;margin-inline:auto;
+  font-family:'Telaventis Mot',var(--sans);font-synthesis:none;
+  font-size:min(12.85cqw,29svh);font-weight:600;letter-spacing:.09em;line-height:.78;
+  /* le dernier interlettrage traîne après le S : on en met autant devant le T */
+  padding-left:.09em;width:max-content;max-width:100%;margin-inline:auto;
 }
 /* the <wbr> is only for the two-line phone setting; on wider screens it is
    removed outright, since Chrome will still break at it under nowrap if
    the word overshoots the band by a single pixel */
 @media (min-width:760px){.hero__band-word wbr{display:none}}
-.hero__band-top{position:relative;margin-bottom:-.055em;color:var(--ink);clip-path:polygon(0 0,100% 0,100% var(--cut-r),0 var(--cut-l))}
+.hero__band-top{position:relative;margin-bottom:-.045em;color:var(--ink);clip-path:polygon(0 0,100% 0,100% var(--cut-r),0 var(--cut-l))}
 .hero__band-bottom{
   position:absolute;top:0;left:0;right:0;
   clip-path:polygon(0 var(--cut-l),100% var(--cut-r),100% 100%,0 100%);
@@ -458,8 +462,8 @@ br.wt-br.wt-br--always{display:inline}   /* hard break in the hero title: phones
   .hero__lead{font-size:clamp(15.5px,min(4.3vw,2.5svh),17.5px);line-height:1.55}
   .hero__aside{gap:12px}
   /* same component, same cut; the word breaks once at TELA<wbr>VENTIS and
-     is sized so VENTIS (3.62em) fills the width */
-  .hero__band-word{white-space:normal;font-size:min(27.2cqw,17svh);width:auto;margin-inline:0}
+     is sized so VENTIS (4.34em with its tracking) fills the width */
+  .hero__band-word{white-space:normal;font-size:min(22.7cqw,16.6svh);letter-spacing:.06em;padding-left:.06em;width:auto;margin-inline:0}
 }
 @media (prefers-reduced-motion: reduce){
   .hero .h-hero,.hero__lead,.hero__aside,.hero__band-top,.hero__band-bottom{animation:none}
@@ -1150,8 +1154,9 @@ html.js .qr-demo:not(.is-touched) .qr-sheet tbody tr:first-child .qr-sheet__p{an
 .foot__mail:hover{background-size:100% 2px}
 .foot__band{position:relative;overflow:hidden;container-type:inline-size;margin-top:clamp(8px,2vw,24px)}
 .foot__word{display:block;width:max-content;max-width:100%;margin-inline:auto;white-space:nowrap;
-  font-size:16.2cqw;font-weight:800;letter-spacing:-.05em;line-height:.78}
-.foot__word--top{position:relative;margin-bottom:-.055em;color:rgba(255,255,255,.94);clip-path:polygon(0 0,100% 0,100% 16%,0 72%)}
+  font-family:'Telaventis Mot',var(--sans);font-synthesis:none;
+  font-size:12.85cqw;font-weight:600;letter-spacing:.09em;padding-left:.09em;line-height:.78}
+.foot__word--top{position:relative;margin-bottom:-.045em;color:rgba(255,255,255,.94);clip-path:polygon(0 0,100% 0,100% 16%,0 72%)}
 .foot__word--bottom{position:absolute;top:0;left:0;right:0;
   clip-path:polygon(0 72%,100% 16%,100% 100%,0 100%);
   background-color:#6a839b;

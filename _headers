@@ -68,12 +68,15 @@
 # stylesheets (?v=NN) they can safely be named here.
 /
   Link: </assets/fonts/archivo-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Link: </assets/fonts/telaventis-mot.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
   Link: </assets/art/cumulus03.avif>; rel=preload; as=image; type="image/avif"; fetchpriority=high
 /en/
   Link: </assets/fonts/archivo-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Link: </assets/fonts/telaventis-mot.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
   Link: </assets/art/cumulus03.avif>; rel=preload; as=image; type="image/avif"; fetchpriority=high
 /it/
   Link: </assets/fonts/archivo-latin.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Link: </assets/fonts/telaventis-mot.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
   Link: </assets/art/cumulus03.avif>; rel=preload; as=image; type="image/avif"; fetchpriority=high
 
 # Every file in assets/ is either content-hashed by convention (the

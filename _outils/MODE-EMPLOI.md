@@ -13,7 +13,7 @@ servi par le site (`_redirects` le renvoie en 404).
 |---|---|---|
 | Textes, mises en page, études de cas | les pages `.html` (FR à la racine, `en/`, `it/`) | à la main, **dans les trois langues** |
 | Les projets clients sur l'accueil (mêmes blocs que la page Travaux), la page Travaux, les liens du pied de page, la police du nom de chaque client | entre des marqueurs `<!-- projets:… -->` et `/* projets:debut */ … /* projets:fin */` | **générés** depuis `_outils/projets.json` par `python _outils/projets.py generer` — ne jamais les éditer à la main |
-| Logo, favicons, icônes d'application, images de partage (Google, réseaux) | `assets/share/`, `assets/favicon*`, `assets/icons/`, `assets/apple-touch-icon.png`, `assets/mask-icon.svg` | **générés** depuis une image source par `python _outils/identite.py <image>` |
+| Logo, favicons, icônes d'application, images de partage (Google, réseaux) | `assets/share/`, `assets/favicon*`, `assets/icons/`, `assets/apple-touch-icon.png`, `assets/mask-icon.svg` | **générés** depuis les tracés de `_outils/marque.py` par `python _outils/identite.py` |
 | Vidéos et captures des sites clients | `assets/video/`, `assets/work/`, `assets/shots/` | **générées** par `node _outils/capturer.js <cle>` |
 
 Règle simple : si un fichier est listé comme généré, on change la **source**
@@ -99,32 +99,31 @@ main, avec leurs 3 URL du sitemap.
 ## 3. Changer le logo
 
 ```bash
-python _outils/identite.py "C:/chemin/vers/le-logo.png"
+python _outils/identite.py        # sans argument
 ```
 
-L'image source : le T et le mot TELAVENTIS sur leur fond, carrée (1254 × 1254
-aujourd'hui, gardée dans `_outils/sources/logo-telaventis.png`). L'outil
-produit tout seul :
-- les **images de partage avec leur fond** (aperçu de lien 1200 × 630, et
-  1:1, 4:3, 16:9 pour Google) ;
-- le **logo détouré** (T + mot, fond transparent) pour le balisage Google ;
-- les **icônes : le T seul, sans le mot, sans fond** là où la plateforme le
-  permet (favicon SVG/PNG/ICO, icônes Android « any ») ; **avec fond** là où
-  elle l'exige (iPhone noircit la transparence ; l'icône « maskable » doit
-  couvrir tout le carré) ;
-- la silhouette une couleur pour l'onglet épinglé de Safari.
+La source est `_outils/marque.py` : les tracés du T, de la feuille et du mot
+(relevés sur `_outils/sources/logo-2026-12/`). Changer le logo, c'est changer ces
+tracés puis relancer l'outil. Il produit :
+- les **images de partage** (1200 × 630, 1:1, 4:3, 16:9), le logo sur bleu nuit,
+  **jamais sur crème** ;
+- le **logo détouré** pour le balisage Google ;
+- les **icônes : le T seul** (favicon SVG, PNG, ICO et Android sur
+  pastille nuit ; iPhone et « maskable » en fond plein) ;
+- la silhouette de l'onglet épinglé Safari, la police du mot TELAVENTIS, et le
+  **kit de marque** (`_outils/kit-marque/`, non servi).
 
-**Revenir en arrière** : l'ancien jeu d'icônes (d'avant la refonte) et la
-première version du logo sont gardés dans `_outils/sources/` (voir son
-`LISEZ-MOI.md`) :
+Il pose lui-même le `?v=` des images d'identité dans les pages et le manifeste.
+La police `telaventis-mot.woff2` n'a pas de `?v=` : si ses lettres changent,
+changer son nom de fichier.
+
+**Revenir aux anciennes icônes** (voir `_outils/sources/LISEZ-MOI.md`) :
 ```bash
 python _outils/identite.py --restaurer _outils/sources/anciennes-icones
 ```
 
-Ensuite, monter les `?v=` des favicons dans les pages (`favicon.svg?v=…`) pour
-que les navigateurs rechargent l'icône. Google met à jour sa vignette et son
-favicon **au prochain passage de son robot** (quelques jours à semaines) ;
-la Search Console permet de demander une nouvelle exploration.
+Google met à jour sa vignette et son favicon **au prochain passage de son
+robot** ; la Search Console permet de demander une nouvelle exploration.
 
 ---
 
