@@ -109,8 +109,8 @@ tracés puis relancer l'outil. Il produit :
   **jamais sur crème** ;
 - le **logo détouré** pour le balisage Google ;
 - les **icônes : le T seul** (favicon SVG, PNG et ICO **noir et or, sans
-  fond ni pastille** ; Android sur pastille nuit, iPhone et « maskable » en fond
-  plein) ;
+  fond ni pastille** ; iPhone et Android **noir et or
+  sur fond blanc**) ;
 - la silhouette de l'onglet épinglé Safari, la police du mot TELAVENTIS, et le
   **kit de marque** (`_outils/kit-marque/`, non servi).
 

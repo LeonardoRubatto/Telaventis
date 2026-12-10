@@ -13,7 +13,7 @@ LE SITE
   assets/og.png                        ancienne adresse de partage, encore citée ailleurs
   assets/favicon.svg                   le T noir et or, vectoriel, sans fond
   assets/favicon-16/32/48.png, favicon.ico   le T noir et or, sans fond
-  assets/apple-touch-icon.png          180 × 180, fond plein (iOS noircit la transparence)
+  assets/apple-touch-icon.png          180 × 180, noir et or sur blanc
   assets/icons/icon-192, -512, -512-maskable
   assets/mask-icon.svg                 silhouette une couleur (onglet épinglé Safari)
   assets/fonts/telaventis-mot.woff2    la police du mot TELAVENTIS
@@ -139,11 +139,13 @@ def site():
         sauver(im, A(f'favicon-{s}x{s}.png'), optimize=True)
     fav[48].save(A('favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)], append_images=[fav[16], fav[32]])
 
-    sauver(centre(180, 180, T, .66, .66, **nuit).convert('RGB'), A('apple-touch-icon.png'), optimize=True)
-    sauver(pastille(192, T, .68), A('icons', 'icon-192.png'), optimize=True)
-    sauver(pastille(512, T, .68), A('icons', 'icon-512.png'), optimize=True)
-    # masquable : tout le motif dans le cercle sûr (80 % du côté)
-    sauver(centre(512, 512, T, .54, .54, **nuit).convert('RGB'), A('icons', 'icon-512-maskable.png'), optimize=True)
+    # icônes d'application : noir et or sur blanc plein (iOS noircit la transparence)
+    clair = dict(encre=NOIR, or_=M.OR_SOMBRE, fond=M.BLANC)
+    for cote_px, part, chemin in ((180, .66, A('apple-touch-icon.png')), (192, .68, A('icons', 'icon-192.png')),
+                                  (512, .68, A('icons', 'icon-512.png')),
+                                  # masquable : tout le motif dans le cercle sûr (80 % du côté)
+                                  (512, .54, A('icons', 'icon-512-maskable.png'))):
+        sauver(centre(cote_px, cote_px, T, part, part, **clair).convert('RGB'), chemin, optimize=True)
 
     cote = M.LARGEUR_MARQUE * 1.06
     dx, dy = (cote - M.LARGEUR_MARQUE) / 2, (cote - M.CAP) / 2
