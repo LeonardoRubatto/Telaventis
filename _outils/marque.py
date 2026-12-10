@@ -251,7 +251,12 @@ def compo_T(graisse=0):
     t = engraisser(T_MARQUE, graisse)
     # engraissée (très petites tailles), la feuille s'écarte du fût pour ne pas le toucher
     f = placer([engraisser(FEUILLE, graisse)], 1, graisse * 1.3, 0)[0]
-    return (LARGEUR_MARQUE + graisse * 1.3, CAP, [('encre', [t]), ('or', [f])])
+    # le cadre suit les contours réels : engraissés, ils débordent et la feuille serait rognée
+    pts = [p for c in (t, f) for p in aplatir(c)]
+    x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
+    w, h = max(p[0] for p in pts) - x0, max(p[1] for p in pts) - y0
+    t, f = placer([t, f], 1, -x0, -y0)
+    return (w, h, [('encre', [t]), ('or', [f])])
 
 
 def compo_mot():
