@@ -187,8 +187,12 @@ def kit():
            K('reseaux', 'banniere-linkedin-2256x382.png'), optimize=True)
     sauver(centre(1584, 396, M.compo_horizontal(), .60, .40, **nuit).convert('RGB'),
            K('reseaux', 'banniere-profil-linkedin-1584x396.png'), optimize=True)
-    # signature de mail : mêmes dimensions que l'ancienne (192 × 189, affichée à 30 px)
-    sauver(centre(192, 189, M.compo_T(4), .98, .98, encre=M.NUIT, or_=M.OR_SOMBRE), K('reseaux', 'logo-signature.png'), optimize=True)
+    # à poser à la main : noir et or. Signature de mail sans fond (mêmes dimensions que
+    # l'ancienne, 192 × 189, affichée à 30 px) ; fiche Google et avatar sur blanc plein.
+    sauver(centre(192, 189, M.compo_T(4), .98, .98, encre=NOIR, or_=M.OR_SOMBRE),
+           K('reseaux', 'logo-signature.png'), optimize=True)
+    sauver(centre(1024, 1024, M.compo_T(), .66, .66, encre=NOIR, or_=M.OR_SOMBRE, fond=M.BLANC).convert('RGB'),
+           K('reseaux', 'logo-fiche-google.png'), optimize=True)
     # BIMI (SVG Tiny PS : carré, titre, fond plein, aucune référence externe)
     cote = 1000.0
     k = .60 * cote / M.LARGEUR_MARQUE
