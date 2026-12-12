@@ -29,9 +29,9 @@ Il pose aussi, dans les pages et le manifeste, un ?v= tiré du contenu de chaque
 fichier : les fichiers de assets/ sont gardés un an en cache par les visiteurs,
 et l'adresse ne change que si l'image change.
 
-Revenir à un ancien jeu d'icônes (gardé dans _outils/sources/anciennes-icones) :
+Revenir à un ancien jeu d'icônes (gardé dans _retour-arriere/sources-anciennes/anciennes-icones) :
 
-    python _outils/identite.py --restaurer _outils/sources/anciennes-icones
+    python _outils/identite.py --restaurer _retour-arriere/sources-anciennes/anciennes-icones
 
 Dépendances : Pillow, NumPy, fontTools, brotli.
 """
@@ -236,7 +236,7 @@ ICONES = ['favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon-48x4
 
 
 def restaurer(dossier):
-    """remet en place un jeu d'icônes archivé (ex. _outils/sources/anciennes-icones)"""
+    """remet en place un jeu d'icônes archivé (ex. _retour-arriere/sources-anciennes/anciennes-icones)"""
     for n in ICONES:
         src = os.path.join(dossier, n)
         if os.path.exists(src):
@@ -252,7 +252,7 @@ def restaurer(dossier):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     if len(sys.argv) > 1 and sys.argv[1] == '--restaurer':
-        restaurer(sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, '_outils', 'sources', 'anciennes-icones'))
+        restaurer(sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, '_retour-arriere', 'sources-anciennes', 'anciennes-icones'))
     elif len(sys.argv) > 1:
         sys.exit(__doc__)
     else:

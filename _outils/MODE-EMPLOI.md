@@ -120,7 +120,7 @@ changer son nom de fichier.
 
 **Revenir aux anciennes icônes** (voir `_outils/sources/LISEZ-MOI.md`) :
 ```bash
-python _outils/identite.py --restaurer _outils/sources/anciennes-icones
+python _outils/identite.py --restaurer _retour-arriere/sources-anciennes/anciennes-icones
 ```
 
 Google met à jour sa vignette et son favicon **au prochain passage de son
