@@ -476,8 +476,8 @@
         "#0C1261"
       ],
       "typos": "Poppins",
-      "logo_barre": null,
-      "logo_titre": null,
+      "logo_barre": "grand-oral.webp",
+      "logo_titre": "grand-oral.webp",
       "textes": {
         "fr": {
           "categorie": "Événement citoyen",
