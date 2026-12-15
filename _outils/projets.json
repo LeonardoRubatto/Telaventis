@@ -457,6 +457,80 @@
       "version_medias": "20261206"
     },
     {
+      "cle": "grand-oral",
+      "nom": "Le Grand Oral de la Jeunesse",
+      "nom_html": null,
+      "site": "https://grandoraldelajeunesse.fr",
+      "site_libelle": "grandoraldelajeunesse.fr",
+      "couleurs": {
+        "fond": "#F4F1EA",
+        "texte": "#050606",
+        "accent": "#1B26B2",
+        "doux": "#4A4A46"
+      },
+      "nuancier": [
+        "#F4F1EA",
+        "#050606",
+        "#1B26B2",
+        "#E00E22",
+        "#0C1261"
+      ],
+      "typos": "Poppins",
+      "logo_barre": null,
+      "logo_titre": null,
+      "textes": {
+        "fr": {
+          "categorie": "Événement citoyen",
+          "probleme": "un débat présidentiel imaginé par des associations étudiantes, à expliquer en un coup d'œil, à relayer partout en France et à soutenir d'un clic.",
+          "reponse": "un site qui pose la mission avant tout : la date, la carte des rediffusions près de chez soi, les partenaires, la presse et un compteur de soutiens, aux couleurs de l'événement.",
+          "resume": "Le débat présidentiel par et pour les jeunes.",
+          "legendes": [
+            "La carte des rediffusions",
+            "La presse",
+            "L'accueil, sur téléphone"
+          ]
+        },
+        "en": {
+          "categorie": "Civic event",
+          "probleme": "a presidential debate imagined by student associations, to explain at a glance, relay across France and back with a single click.",
+          "reponse": "a site that puts the mission first: the date, a map of screenings near you, the partners, the press and a support counter, in the event's own colours.",
+          "resume": "The presidential debate by and for young people.",
+          "legendes": [
+            "The map of screenings",
+            "The press",
+            "The home page, on a phone"
+          ]
+        },
+        "it": {
+          "categorie": "Evento civico",
+          "probleme": "un dibattito presidenziale ideato da associazioni studentesche, da spiegare a colpo d'occhio, rilanciare in tutta la Francia e sostenere con un clic.",
+          "reponse": "un sito che mette la missione al primo posto: la data, la mappa delle trasmissioni vicino a casa, i partner, la stampa e un contatore di sostegni, nei colori dell'evento.",
+          "resume": "Il dibattito presidenziale fatto da giovani, per i giovani.",
+          "legendes": [
+            "La mappa delle trasmissioni",
+            "La stampa",
+            "La home page, su smartphone"
+          ]
+        }
+      },
+      "police_nom": {
+        "famille": "Poppins Bold TV",
+        "fichier": "poppins-bold-name.woff2",
+        "graisse": "700",
+        "style": "normal",
+        "repli": "var(--sans)",
+        "reglages": "--nw:700;--nls:-.045em;--nsize:clamp(34px,4vw,66px)"
+      },
+      "css_en_plus": null,
+      "captures": {
+        "ordinateur": [
+          "https://grandoraldelajeunesse.fr/carte",
+          "https://grandoraldelajeunesse.fr/presse"
+        ],
+        "telephone": "https://grandoraldelajeunesse.fr/"
+      }
+    },
+    {
       "cle": "jeanne-randu",
       "nom": "Jeanne Randu",
       "nom_html": null,

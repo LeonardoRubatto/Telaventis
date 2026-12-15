@@ -406,4 +406,31 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://telaventis.fr/it/project-andreas-renov"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://telaventis.fr/project-andreas-renov"/>
   </url>
+  <url>
+    <loc>https://telaventis.fr/project-grand-oral</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://telaventis.fr/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://telaventis.fr/en/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://telaventis.fr/it/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://telaventis.fr/project-grand-oral"/>
+  </url>
+  <url>
+    <loc>https://telaventis.fr/en/project-grand-oral</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://telaventis.fr/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://telaventis.fr/en/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://telaventis.fr/it/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://telaventis.fr/project-grand-oral"/>
+  </url>
+  <url>
+    <loc>https://telaventis.fr/it/project-grand-oral</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://telaventis.fr/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://telaventis.fr/en/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://telaventis.fr/it/project-grand-oral"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://telaventis.fr/project-grand-oral"/>
+  </url>
 </urlset>

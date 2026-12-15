@@ -27,6 +27,9 @@ client's own typeface):
   clients/bodoni-moda-name.woff2 — Bodoni Moda Medium
   Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
 
+  clients/poppins-bold-name.woff2 — Poppins Bold
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
