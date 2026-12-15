@@ -463,13 +463,13 @@
       "site": "https://grandoraldelajeunesse.fr",
       "site_libelle": "grandoraldelajeunesse.fr",
       "couleurs": {
-        "fond": "#F4F1EA",
+        "fond": "#FFFFFF",
         "texte": "#050606",
         "accent": "#1B26B2",
         "doux": "#4A4A46"
       },
       "nuancier": [
-        "#F4F1EA",
+        "#FFFFFF",
         "#050606",
         "#1B26B2",
         "#E00E22",
@@ -528,7 +528,8 @@
           "https://grandoraldelajeunesse.fr/presse"
         ],
         "telephone": "https://grandoraldelajeunesse.fr/"
-      }
+      },
+      "version_medias": "20261215"
     },
     {
       "cle": "jeanne-randu",
