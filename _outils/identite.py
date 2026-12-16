@@ -147,7 +147,7 @@ def site():
 
     # petites tailles : traits engraissés pour que la barre du T ne disparaisse pas,
     # et liseré ivoire pour les onglets sombres (Edge, Chrome, Safari servent aussi ces PNG)
-    fav = {s: lisere(s, M.compo_T(g), ep) for s, g, ep in ((16, 26, 1), (32, 14, 1.5), (48, 7, 2))}
+    fav = {s: lisere(s, M.compo_T(g), ep) for s, g, ep in ((16, 26, 1), (32, 14, 1.6), (48, 7, 2))}
     for s, im in fav.items():
         sauver(im, A(f'favicon-{s}x{s}.png'), optimize=True)
     fav[48].save(A('favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)], append_images=[fav[16], fav[32]])
