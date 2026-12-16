@@ -12,7 +12,7 @@ LE SITE
   assets/share/telaventis-logo.png     le logo complet, fond transparent (JSON-LD "logo")
   assets/og.png                        ancienne adresse de partage, encore citée ailleurs
   assets/favicon.svg                   le T noir et or, vectoriel, sans fond
-  assets/favicon-16/32/48.png, favicon.ico   le T noir et or, sans fond, cerné d'ivoire
+  assets/favicon-16/32/48/96/192.png, favicon.ico   le T noir et or, sans fond, cerné d'ivoire
   assets/apple-touch-icon.png          180 × 180, noir et or sur blanc
   assets/icons/icon-192, -512, -512-maskable
   assets/mask-icon.svg                 silhouette une couleur (onglet épinglé Safari)
@@ -85,7 +85,7 @@ def centre(W, H, compo, largeur=None, hauteur=None, decale=0.0, **kw):
 def lisere(cote, compo, ep):
     """le T noir et or sans fond, cerné d'un liseré ivoire de `ep` px : invisible sur un
     onglet clair, il garde le T lisible sur un onglet sombre (PNG et ICO ignorent le thème)."""
-    s = 8
+    s = 8 if cote <= 48 else 4 if cote <= 96 else 2   # le filtre d'épaississement est lent en grand
     t = centre(cote * s, cote * s, compo, 1 - 2 * ep / cote, 1 - 2 * ep / cote,
                encre=NOIR, or_=M.OR_SOMBRE, sur=2)
     masque = t.getchannel('A').filter(ImageFilter.MaxFilter(2 * round(ep * s) + 1))
@@ -147,7 +147,7 @@ def site():
 
     # petites tailles : traits engraissés pour que la barre du T ne disparaisse pas,
     # et liseré ivoire pour les onglets sombres (Edge, Chrome, Safari servent aussi ces PNG)
-    fav = {s: lisere(s, M.compo_T(g), ep) for s, g, ep in ((16, 26, 1), (32, 14, 1.6), (48, 7, 2))}
+    fav = {s: lisere(s, M.compo_T(g), ep) for s, g, ep in ((16, 26, 1), (32, 14, 1.6), (48, 7, 2), (96, 3, 3), (192, 0, 5))}
     for s, im in fav.items():
         sauver(im, A(f'favicon-{s}x{s}.png'), optimize=True)
     fav[48].save(A('favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)], append_images=[fav[16], fav[32]])
@@ -244,7 +244,7 @@ def versionner():
     print(f'adresses versionnées dans {n} fichiers')
 
 
-ICONES = ['favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon-48x48.png', 'favicon.ico',
+ICONES = ['favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'favicon.ico',
           'apple-touch-icon.png', 'mask-icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png']
 
 
