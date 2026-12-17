@@ -75,78 +75,79 @@
       }
     },
     {
-      "cle": "wecalc",
-      "nom": "wecalc.fr",
+      "cle": "grand-oral",
+      "nom": "Le Grand Oral de la Jeunesse",
       "nom_html": null,
-      "site": "https://www.wecalc.fr",
-      "site_libelle": "wecalc.fr",
+      "site": "https://grandoraldelajeunesse.fr",
+      "site_libelle": "grandoraldelajeunesse.fr",
       "couleurs": {
-        "fond": "#1E3A5F",
-        "texte": "#F5F5F2",
-        "accent": "#C8B27D",
-        "doux": "#B9C3D0"
+        "fond": "#FFFFFF",
+        "texte": "#050606",
+        "accent": "#1B26B2",
+        "doux": "#4A4A46"
       },
       "nuancier": [
-        "#1E3A5F",
-        "#C8B27D",
-        "#F5F5F2",
-        "#111827"
+        "#FFFFFF",
+        "#050606",
+        "#1B26B2",
+        "#E00E22",
+        "#0C1261"
       ],
-      "typos": "Plus Jakarta Sans",
-      "logo_barre": null,
-      "logo_titre": null,
+      "typos": "Poppins",
+      "logo_barre": "grand-oral.webp",
+      "logo_titre": "grand-oral.webp",
       "textes": {
         "fr": {
-          "categorie": "Outil en ligne",
-          "probleme": "des calculateurs disponibles en ligne, mais saturés de publicité et de traceurs.",
-          "reponse": "un résultat qui apparaît au fil de la frappe, sans compte à créer et sans script tiers.",
-          "resume": "Calculateurs, simulateurs, outils métier.",
+          "categorie": "Événement citoyen",
+          "probleme": "un débat présidentiel imaginé par des associations étudiantes, à expliquer en un coup d'œil, à relayer partout en France et à soutenir d'un clic.",
+          "reponse": "un site qui pose la mission avant tout : la date, la carte des rediffusions près de chez soi, les partenaires, la presse et un compteur de soutiens, aux couleurs de l'événement.",
+          "resume": "Le débat présidentiel par et pour les jeunes.",
           "legendes": [
-            "Calculateur de TVA",
-            "Coût salarié",
-            "Calculateur d’IMC, sur téléphone"
+            "La carte des rediffusions",
+            "La presse",
+            "L'accueil, sur téléphone"
           ]
         },
         "en": {
-          "categorie": "Online tool",
-          "probleme": "plenty of online calculators, but crammed with ads and trackers.",
-          "reponse": "a result that appears as you type, with no account to create and no third-party script.",
-          "resume": "Calculators, simulators, business tools.",
+          "categorie": "Civic event",
+          "probleme": "a presidential debate imagined by student associations, to explain at a glance, relay across France and back with a single click.",
+          "reponse": "a site that puts the mission first: the date, a map of screenings near you, the partners, the press and a support counter, in the event's own colours.",
+          "resume": "The presidential debate by and for young people.",
           "legendes": [
-            "VAT calculator",
-            "Employee cost",
-            "BMI calculator, on a phone"
+            "The map of screenings",
+            "The press",
+            "The home page, on a phone"
           ]
         },
         "it": {
-          "categorie": "Strumento online",
-          "probleme": "calcolatrici disponibili online, ma sature di pubblicità e tracker.",
-          "reponse": "un risultato che appare mentre si digita, senza account da creare e senza script di terze parti.",
-          "resume": "Calcolatrici, simulatori, strumenti di settore.",
+          "categorie": "Evento civico",
+          "probleme": "un dibattito presidenziale ideato da associazioni studentesche, da spiegare a colpo d'occhio, rilanciare in tutta la Francia e sostenere con un clic.",
+          "reponse": "un sito che mette la missione al primo posto: la data, la mappa delle trasmissioni vicino a casa, i partner, la stampa e un contatore di sostegni, nei colori dell'evento.",
+          "resume": "Il dibattito presidenziale fatto da giovani, per i giovani.",
           "legendes": [
-            "Calcolatore IVA",
-            "Costo del lavoro",
-            "Calcolatore IMC, su smartphone"
+            "La mappa delle trasmissioni",
+            "La stampa",
+            "La home page, su smartphone"
           ]
         }
       },
       "police_nom": {
-        "famille": "Jakarta TV",
-        "fichier": "plus-jakarta-sans-name.woff2",
-        "graisse": "800",
+        "famille": "Poppins Bold TV",
+        "fichier": "poppins-bold-name.woff2",
+        "graisse": "700",
         "style": "normal",
         "repli": "var(--sans)",
-        "reglages": "--nw:800;--nls:-.04em"
+        "reglages": "--nw:700;--nls:-.045em;--nsize:clamp(34px,4vw,66px)"
       },
       "css_en_plus": null,
       "captures": {
         "ordinateur": [
-          "https://tva.wecalc.fr/",
-          "https://salaire.wecalc.fr/"
+          "https://grandoraldelajeunesse.fr/carte",
+          "https://grandoraldelajeunesse.fr/presse"
         ],
-        "telephone": "https://imc.wecalc.fr/"
+        "telephone": "https://grandoraldelajeunesse.fr/"
       },
-      "accueil": false
+      "version_medias": "20261215"
     },
     {
       "cle": "andreas-renov",
@@ -457,81 +458,6 @@
       "version_medias": "20261206"
     },
     {
-      "cle": "grand-oral",
-      "nom": "Le Grand Oral de la Jeunesse",
-      "nom_html": null,
-      "site": "https://grandoraldelajeunesse.fr",
-      "site_libelle": "grandoraldelajeunesse.fr",
-      "couleurs": {
-        "fond": "#FFFFFF",
-        "texte": "#050606",
-        "accent": "#1B26B2",
-        "doux": "#4A4A46"
-      },
-      "nuancier": [
-        "#FFFFFF",
-        "#050606",
-        "#1B26B2",
-        "#E00E22",
-        "#0C1261"
-      ],
-      "typos": "Poppins",
-      "logo_barre": "grand-oral.webp",
-      "logo_titre": "grand-oral.webp",
-      "textes": {
-        "fr": {
-          "categorie": "Événement citoyen",
-          "probleme": "un débat présidentiel imaginé par des associations étudiantes, à expliquer en un coup d'œil, à relayer partout en France et à soutenir d'un clic.",
-          "reponse": "un site qui pose la mission avant tout : la date, la carte des rediffusions près de chez soi, les partenaires, la presse et un compteur de soutiens, aux couleurs de l'événement.",
-          "resume": "Le débat présidentiel par et pour les jeunes.",
-          "legendes": [
-            "La carte des rediffusions",
-            "La presse",
-            "L'accueil, sur téléphone"
-          ]
-        },
-        "en": {
-          "categorie": "Civic event",
-          "probleme": "a presidential debate imagined by student associations, to explain at a glance, relay across France and back with a single click.",
-          "reponse": "a site that puts the mission first: the date, a map of screenings near you, the partners, the press and a support counter, in the event's own colours.",
-          "resume": "The presidential debate by and for young people.",
-          "legendes": [
-            "The map of screenings",
-            "The press",
-            "The home page, on a phone"
-          ]
-        },
-        "it": {
-          "categorie": "Evento civico",
-          "probleme": "un dibattito presidenziale ideato da associazioni studentesche, da spiegare a colpo d'occhio, rilanciare in tutta la Francia e sostenere con un clic.",
-          "reponse": "un sito che mette la missione al primo posto: la data, la mappa delle trasmissioni vicino a casa, i partner, la stampa e un contatore di sostegni, nei colori dell'evento.",
-          "resume": "Il dibattito presidenziale fatto da giovani, per i giovani.",
-          "legendes": [
-            "La mappa delle trasmissioni",
-            "La stampa",
-            "La home page, su smartphone"
-          ]
-        }
-      },
-      "police_nom": {
-        "famille": "Poppins Bold TV",
-        "fichier": "poppins-bold-name.woff2",
-        "graisse": "700",
-        "style": "normal",
-        "repli": "var(--sans)",
-        "reglages": "--nw:700;--nls:-.045em;--nsize:clamp(34px,4vw,66px)"
-      },
-      "css_en_plus": null,
-      "captures": {
-        "ordinateur": [
-          "https://grandoraldelajeunesse.fr/carte",
-          "https://grandoraldelajeunesse.fr/presse"
-        ],
-        "telephone": "https://grandoraldelajeunesse.fr/"
-      },
-      "version_medias": "20261215"
-    },
-    {
       "cle": "jeanne-randu",
       "nom": "Jeanne Randu",
       "nom_html": null,
@@ -679,6 +605,80 @@
         ],
         "telephone": "https://qualamantis.com/about"
       }
+    },
+    {
+      "cle": "wecalc",
+      "nom": "wecalc.fr",
+      "nom_html": null,
+      "site": "https://www.wecalc.fr",
+      "site_libelle": "wecalc.fr",
+      "couleurs": {
+        "fond": "#1E3A5F",
+        "texte": "#F5F5F2",
+        "accent": "#C8B27D",
+        "doux": "#B9C3D0"
+      },
+      "nuancier": [
+        "#1E3A5F",
+        "#C8B27D",
+        "#F5F5F2",
+        "#111827"
+      ],
+      "typos": "Plus Jakarta Sans",
+      "logo_barre": null,
+      "logo_titre": null,
+      "textes": {
+        "fr": {
+          "categorie": "Outil en ligne",
+          "probleme": "des calculateurs disponibles en ligne, mais saturés de publicité et de traceurs.",
+          "reponse": "un résultat qui apparaît au fil de la frappe, sans compte à créer et sans script tiers.",
+          "resume": "Calculateurs, simulateurs, outils métier.",
+          "legendes": [
+            "Calculateur de TVA",
+            "Coût salarié",
+            "Calculateur d’IMC, sur téléphone"
+          ]
+        },
+        "en": {
+          "categorie": "Online tool",
+          "probleme": "plenty of online calculators, but crammed with ads and trackers.",
+          "reponse": "a result that appears as you type, with no account to create and no third-party script.",
+          "resume": "Calculators, simulators, business tools.",
+          "legendes": [
+            "VAT calculator",
+            "Employee cost",
+            "BMI calculator, on a phone"
+          ]
+        },
+        "it": {
+          "categorie": "Strumento online",
+          "probleme": "calcolatrici disponibili online, ma sature di pubblicità e tracker.",
+          "reponse": "un risultato che appare mentre si digita, senza account da creare e senza script di terze parti.",
+          "resume": "Calcolatrici, simulatori, strumenti di settore.",
+          "legendes": [
+            "Calcolatore IVA",
+            "Costo del lavoro",
+            "Calcolatore IMC, su smartphone"
+          ]
+        }
+      },
+      "police_nom": {
+        "famille": "Jakarta TV",
+        "fichier": "plus-jakarta-sans-name.woff2",
+        "graisse": "800",
+        "style": "normal",
+        "repli": "var(--sans)",
+        "reglages": "--nw:800;--nls:-.04em"
+      },
+      "css_en_plus": null,
+      "captures": {
+        "ordinateur": [
+          "https://tva.wecalc.fr/",
+          "https://salaire.wecalc.fr/"
+        ],
+        "telephone": "https://imc.wecalc.fr/"
+      },
+      "accueil": false
     }
   ]
 }
